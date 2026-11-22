@@ -225,8 +225,17 @@ geometry: {
 ```
 
 A pattern aegir doesn't know, an unknown detector name, or an unknown key
-stops the job while the configuration is read, before Geant4 starts. The
+stops the job while the configuration is read, before Geant4 starts. An entry
+that labels no volume stops it once Geant4 has built the geometry: either its
+pattern matches no logical volume, or every volume it matches goes to an
+earlier entry. Otherwise that detector would quietly record no hits. The
 builtin geometry always uses `Scoring`, with id 99.
+
+`lib.geomodel_geometry` lists the active volumes of the SHiP detector built
+by GeoModel: the upstream-tagger tiles, the SBT cells, the straw gas, the
+calorimeter's fibre cores and scintillator bars, and the timing-detector
+bars. The SBT pattern also matches the cells' aluminium walls, which share
+their name prefix.
 
 ## Scoring planes
 

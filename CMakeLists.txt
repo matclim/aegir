@@ -271,6 +271,14 @@ add_test(
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/physics_list_failure.sh
 )
 
+# Sensitive volumes: an entry that labels no volume (its pattern matches none,
+# or an earlier entry takes all its volumes) must fail with a clear error, and
+# a list whose every entry labels a volume must still run.
+add_test(
+    NAME sensitive_volumes_unmatched
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/scripts/sensitive_volumes_unmatched.sh
+)
+
 # Source stage: a generator source block without its own `stage` key, or with
 # the reserved 'CURRENT', must fail with a clear error.
 add_test(
